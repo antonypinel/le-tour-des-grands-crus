@@ -6,6 +6,7 @@ Un atlas illustré des grands vins français.
 - `fond.json` : le fond de carte
 - `photos/` : les photos des domaines
 - `lib/` : Leaflet 1.9.4, pour la carte
+- `outils/` : contrôle et recalcul des notes, pour la mise à jour mensuelle
 
 La source est l'artifact Claude du même nom, recopié ici.
 
