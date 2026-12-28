@@ -1,14 +1,15 @@
 // Contrôle une mise à jour des notes et des années, recalcule la note sur 20 de chaque vin et prépare la version du site.
 // node outils/maj.mjs <page en ligne> <page modifiée> <dossier du site>
+// Ajouter --design à la fin quand la mise en page change exprès.
 // La page modifiée est réécrite avec les notes sur 20 recalculées. En cas d'erreur, rien n'est écrit.
 import fs from "node:fs";import vm from "node:vm";
-const [,,av,ap,site]=process.argv,avant=fs.readFileSync(av,"utf8"),apres=fs.readFileSync(ap,"utf8"),err=[],info=[];
+const [,,av,ap,site,opt]=process.argv,design=opt=="--design",avant=fs.readFileSync(av,"utf8"),apres=fs.readFileSync(ap,"utf8"),err=[],info=[];
 const DATA=["PRO","CLASSIQ","SPECT","A","NV"];
 const bloc=(t,n)=>{const i=t.search(new RegExp(`^const ${n}=[\\[{]`,"m"));if(i<0)throw Error("bloc introuvable : "+n);const m=/[}\]];(\n|$)/g;m.lastIndex=i;const f=m.exec(t);return[i,f.index+2]};
 const lit=(t,n)=>{const[i,j]=bloc(t,n);return vm.runInNewContext("("+t.slice(t.indexOf("=",i)+1,j-1)+")")};
 // hors des données, seules la ligne des sources et celle des styles d'années peuvent changer
 const reste=t=>{for(const n of DATA){const[i,j]=bloc(t,n);t=t.slice(0,i)+"@"+n+t.slice(j)}return t.replace(/<p class="note">Sources pour .*/,"@sources").replace(/<div class="sty">.*/,"@styles").replace(/Relevées en ligne le .*/,"@date")};
-if(reste(avant)!==reste(apres))err.push("la page a changé en dehors des notes et des années");
+if(!design&&reste(avant)!==reste(apres))err.push("la page a changé en dehors des notes et des années");
 const B=lit(avant,"B"),O={},N={};for(const n of DATA){O[n]=lit(avant,n);N[n]=lit(apres,n)}
 const dit=(ok,m)=>{if(!ok)err.push(m)},an=new Date().getFullYear(),note=x=>/^\d{2,3}(\.\d)?(-\d{2,3}|\+)?$/.test(x)&&parseFloat(x)>=70&&parseFloat(x)<=100;
 const mil=e=>+(e.slice(0,e.lastIndexOf(":")).match(/(19|20)\d\d$/)?.[0]||0);

@@ -10,6 +10,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="lib/leaflet.css">
+<script>try{const t=localStorage.getItem("ton");if(t=="light"||t=="dark")document.documentElement.dataset.ton=t}catch{}</script>
 <style>
 /* Système de design, règle unique. Base : Apple HIG.
    Espacement : 4, 8, 12, 16, 24, 32, 48, 64 px, rien d'autre.
@@ -24,6 +25,8 @@
 --bg:light-dark(#fff,#1c070e);--fill:light-dark(#f7edf0,#351620);--fill2:light-dark(#eedde2,#472230);--ink:light-dark(#2a0a14,#f9ecef);--soft:light-dark(#6d4550,#d3b0b9);--line:light-dark(#ead9dd,#47202c);--chev:light-dark(#8a6570,#b48f99);
 --wine:#5c0f26;--onwine:#fff;--onwine2:#f6dfe5;--ctl:#7c3a4e;--ctl2:#8d4b5f;--act:light-dark(#8f1436,#b3234b);--act2:light-dark(#a81c43,#c43259);--red:light-dark(#8f1436,#ee7d9c);--gold:#f0c94a;--goldink:light-dark(#80600a,#f0c94a);--focus:light-dark(#8f1436,#f0c94a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* choix fait avec le bouton, prioritaire sur celui de l'appareil et de claude.ai */
+:root[data-ton=light][data-ton]{color-scheme:light}:root[data-ton=dark][data-ton]{color-scheme:dark}
 @media(min-width:600px){:root{--mg:24px}}@media(min-width:840px){:root{--mg:32px}}
 @media(prefers-contrast:more){:root{--soft:var(--ink);--chev:var(--ink);--line:light-dark(#8a6570,#b48f99)}}
 /* base */
@@ -44,6 +47,8 @@ button{border:0;background:none;padding:0;text-align:left}
 .scroll{overflow-x:auto}
 /* navigation */
 .top{background:var(--wine);color:var(--onwine);position:sticky;top:0;z-index:5}
+.ton{flex:none;display:grid;place-items:center;width:var(--h);height:var(--h);margin-right:-10px;padding:0;border:0;border-radius:var(--r1);background:none;color:inherit;cursor:pointer}.ton svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){.ton:hover{background:#ffffff1a}}
+.top nav{margin-left:auto}
 .top .in{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);min-height:64px;padding:0 var(--mg);max-width:1200px}
 nav{display:flex;gap:var(--s2)}nav a{display:flex;align-items:center;gap:var(--s2);min-height:var(--h);padding:0 var(--s3);border-radius:var(--r1);color:var(--onwine2);font:var(--t15b) var(--txt);text-decoration:none}
 nav a:hover{background:#ffffff1a}nav a[aria-current]{background:var(--ctl);color:var(--onwine)}nav svg{display:none}
@@ -165,7 +170,7 @@ dl{grid-template-columns:7rem minmax(0,1fr)}.th .go{width:100%}dialog header,#fc
 </style></head><body>
 <button id="skip" type="button">Aller au contenu</button>
 
-<header class="top"><div class="in"><h1>Le Tour des Grands Crus</h1><nav aria-label="Vues"><a href="#carte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg>Carte</a><a href="#explorer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v5c0 2 2 3 2 5v10H8V12c0-2 2-3 2-5zM8 14h8M8 18h8"/></svg>Vins</a><a href="#annees"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/></svg>Années</a><a href="#apprendre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10c0 6-1 10-5 10S7 9 7 3zM12 13v8M8 21h8"/></svg>Apprendre</a><a href="#notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.800 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.800z"/></svg>Notes</a></nav></div></header>
+<header class="top"><div class="in"><h1>Le Tour des Grands Crus</h1><nav aria-label="Vues"><a href="#carte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg>Carte</a><a href="#explorer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v5c0 2 2 3 2 5v10H8V12c0-2 2-3 2-5zM8 14h8M8 18h8"/></svg>Vins</a><a href="#annees"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/></svg>Années</a><a href="#apprendre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10c0 6-1 10-5 10S7 9 7 3zM12 13v8M8 21h8"/></svg>Apprendre</a><a href="#notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.800 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.800z"/></svg>Notes</a></nav><button class="ton" id="ton" type="button" aria-label="Passer en mode sombre" title="Passer en mode sombre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button></div></header>
 <p id="msg" role="status"></p>
 
 <section data-view="carte"><div class="mp"><div id="map" role="application" aria-label="Carte zoomable des domaines viticoles"></div><div id="pan" aria-live="polite"></div></div></section>
@@ -1823,6 +1828,11 @@ if($("fi").open)$("fi").close();fv0="";ici=0;const v=V.find(x=>h==x||h.startsWit
 const aller=v=>{if(v!=view){view=v;document.querySelectorAll("[data-view]").forEach(e=>e.hidden=e.dataset.view!=v);document.querySelectorAll("nav a").forEach(a=>a.hash=="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo({top:0,behavior:"instant"})}if(v=="carte")carte()};
 addEventListener("hashchange",go);
 document.querySelector("nav").addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.hash=="#"+view)scrollTo({top:0})});
+// clair ou sombre : le choix est gardé dans le navigateur, sinon on suit l'appareil
+const rt=document.documentElement,mq=matchMedia("(prefers-color-scheme:dark)"),ton=()=>rt.dataset.ton||rt.dataset.theme||(mq.matches?"dark":"light"),
+lune=()=>{const s=ton()=="dark",l=`Passer en mode ${s?"clair":"sombre"}`,b=$("ton");b.title=l;b.setAttribute("aria-label",l);b.querySelector("path").setAttribute("d",s?"M12 7.500a4.500 4.500 0 1 0 0 9a4.500 4.500 0 0 0 0-9M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400":"M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z")};
+$("ton").onclick=()=>{const t=ton()=="dark"?"light":"dark";rt.dataset.ton=t;try{localStorage.setItem("ton",t)}catch{}lune()};
+lune();mq.addEventListener("change",lune);new MutationObserver(lune).observe(rt,{attributeFilter:["data-theme"]});
 const hd=()=>document.documentElement.style.setProperty("--hd",document.querySelector(".top").offsetHeight+"px");hd();addEventListener("resize",hd);
 const sync=()=>{for(const k in F1)if(k=="col"||k=="bud")[...$(k).children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===F1[k]));else $(k).value=F1[k]};
 const save=()=>{window.claude?.hot?.snapshot?.(()=>({f:F1,c:cur,r:creg,q:qd}));if(!view||$("fi").open||/^vin[-/]/.test(location.hash.slice(1)))return;mien=adr();if(location.hash.slice(1)!==mien)location.replace("#"+mien)};
